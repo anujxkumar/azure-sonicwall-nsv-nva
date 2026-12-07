@@ -1,0 +1,7 @@
+subscription_id   = "<SUBSCRIPTION_ID>"
+admin_source_cidr = "198.51.100.0/24"
+# From: az vm image list --publisher sonicwall --all -o table
+image_publisher   = "<publisher>"
+image_offer       = "<offer>"
+image_sku         = "<sku>"
+# admin_password: export TF_VAR_admin_password
