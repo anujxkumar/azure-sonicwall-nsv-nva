@@ -13,6 +13,17 @@
 
 ---
 
+## Contents
+- [1. Overview & scope](#1-overview--scope)
+- [2. Review / discovery](#2-review--discovery)
+- [3. Planning](#3-planning)
+- [4. Deployment / configuration](#4-deployment--configuration)
+- [5. Validation & testing](#5-validation--testing)
+- [6. Rollback](#6-rollback)
+- [7. Common pitfalls (from SonicWall and Microsoft documentation)](#7-common-pitfalls-from-sonicwall-and-microsoft-documentation)
+- [8. Lessons learned (apply on every build)](#8-lessons-learned-apply-on-every-build)
+- [References](#references)
+
 ## 1. Overview & scope
 
 ~~~mermaid
@@ -68,6 +79,22 @@ flowchart LR
 ---
 
 ## 4. Deployment / configuration
+### Run it
+**Option A – Azure CLI** with [`deploy-nsv.sh`](scripts/cli/deploy-nsv.sh) (Cloud Shell, bash). It finds the image, accepts the terms, builds the VNet, NICs (IP forwarding on), NSv VM and the spoke route table. Edit the variables at the top first:
+```bash
+bash scripts/cli/deploy-nsv.sh
+```
+**Option B – Terraform** in [`terraform/`](terraform/): copy [`terraform.tfvars.example`](terraform/terraform.tfvars.example) to `terraform.tfvars` (`subscription_id`, `location`, `vm_size`, `admin_username`, `admin_source_cidr`, `image_publisher`, `image_offer`…), keep the password out of the file:
+```bash
+export TF_VAR_admin_password='<strong password>'
+cd terraform && terraform init && terraform plan -out nsv.tfplan && terraform apply nsv.tfplan
+```
+**Check** with [`Test-NsvRouting.ps1`](scripts/powershell/Test-NsvRouting.ps1) (IP forwarding, NIC IPs, spoke effective routes):
+```powershell
+Connect-AzAccount
+.\scripts\powershell\Test-NsvRouting.ps1
+```
+Then do Phases 3–6 in SonicOS using [`docs/sonicos-config.md`](docs/sonicos-config.md). If spokes can ping but lose internet after the default route moves to the NSv, follow [`docs/troubleshooting-udr-internet-loss.md`](docs/troubleshooting-udr-internet-loss.md).
 
 ### Phase 1: Marketplace
 1. Find the image: `az vm image list --publisher sonicwall --all -o table` (publisher and offer names change; use the output, not a remembered URN).
@@ -136,8 +163,23 @@ Dissociate `rt-spokes-via-nsv` from spoke subnets. Traffic immediately returns t
 2. Export the SonicOS settings after every change and keep them with the Terraform.
 3. Move spoke subnets one at a time; route table dissociation is the instant rollback.
 
-## 9. Handover
-Topology, IP plan, licence/registration record, SonicOS export, NSG rules, route tables and associations, VPN details (no PSK in the document).
-
 ## References
-SonicWall: *SonicWall NSv Series on Microsoft Azure – Getting Started Guide*, *SonicOS 7 VPN administration guide*. Microsoft Learn: *Virtual network traffic routing*, *Deploy NVAs in Azure*.
+**SonicWall**
+- [SonicOS 7 NSv Getting Started Guide for Azure: installing NSv](https://www.sonicwall.com/support/technical-documentation/docs/sonicosx-7-0-0-0-gsg_nsv_azure/Content/nsv-gsg-installing-on-azure.htm)
+- [SonicOS 8 NSv Getting Started Guide for Azure](https://www.sonicwall.com/support/technical-documentation/docs/sonicos8-nsv_gsg_azure/Content/nsv-gsg-installing-on-azure.htm)
+- [SonicWall NSv Azure templates (GitHub)](https://github.com/sonicwall/sonicwall-nsv-azure-templates)
+
+**Microsoft Learn**
+- [Deploy highly available NVAs](https://learn.microsoft.com/azure/architecture/networking/guide/network-virtual-appliance-high-availability)
+- [Virtual network traffic routing (UDRs)](https://learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview)
+- [Diagnose a VM routing problem (effective routes)](https://learn.microsoft.com/azure/virtual-network/diagnose-network-routing-problem)
+- [Network interfaces: enable IP forwarding](https://learn.microsoft.com/azure/virtual-network/virtual-network-network-interface)
+- [Find Marketplace images](https://learn.microsoft.com/azure/virtual-machines/linux/cli-ps-findimage)
+- [az vm image terms](https://learn.microsoft.com/cli/azure/vm/image/terms)
+- [Network Watcher next hop](https://learn.microsoft.com/azure/network-watcher/next-hop-overview)
+- [Virtual network peering](https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview)
+
+**Terraform (azurerm)**
+- [azurerm_linux_virtual_machine](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine)
+- [azurerm_network_interface](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface)
+- [azurerm_route_table](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/route_table)
