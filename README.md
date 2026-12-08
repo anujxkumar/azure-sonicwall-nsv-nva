@@ -9,6 +9,7 @@
 | Azure CLI (image discovery, terms, deploy, routes) | [`scripts/cli/deploy-nsv.sh`](scripts/cli/deploy-nsv.sh) |
 | PowerShell checks | [`scripts/powershell/Test-NsvRouting.ps1`](scripts/powershell/Test-NsvRouting.ps1) |
 | SonicOS configuration (zones, NAT, rules, VPN to on-prem) | [`docs/sonicos-config.md`](docs/sonicos-config.md) |
+| Troubleshooting: default route to the NVA, ping works but internet stops | [`docs/troubleshooting-udr-internet-loss.md`](docs/troubleshooting-udr-internet-loss.md) |
 
 ---
 
