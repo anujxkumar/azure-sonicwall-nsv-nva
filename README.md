@@ -3,6 +3,13 @@
 > **Use this when:** an SMB client already runs SonicWall on-prem (same management, Capture Security Center, licensing and VPN skills) and wants a SonicWall NSv as the security gateway for its Azure workloads.
 > **Platforms:** SonicWall NSv (SonicOS 7.x) from Azure Marketplace (PAYG or BYOL), Azure VNets/UDRs, Terraform / Azure CLI / PowerShell  ·  **Effort:** 4–8 h  ·  **Risk:** Medium–High (traffic path change)
 
+> [!NOTE]
+> **In plain words:** Small businesses that already know SonicWall can run the same firewall as a virtual machine in Azure. This guide sets it up as the gatekeeper for the Azure servers and links it back to the office SonicWall, so the team manages everything the way it already does.
+>
+> **Who it helps:** SonicWall-based small and mid-size businesses moving servers to Azure.  
+> **What you end up with:** A SonicWall NSv protecting the Azure servers, with a VPN back to the office.  
+> **Real-world size:** 4–8 hours.
+
 **At a glance**
 
 ```mermaid
