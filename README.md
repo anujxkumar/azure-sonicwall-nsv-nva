@@ -3,6 +3,17 @@
 > **Use this when:** an SMB client already runs SonicWall on-prem (same management, Capture Security Center, licensing and VPN skills) and wants a SonicWall NSv as the security gateway for its Azure workloads.
 > **Platforms:** SonicWall NSv (SonicOS 7.x) from Azure Marketplace (PAYG or BYOL), Azure VNets/UDRs, Terraform / Azure CLI / PowerShell  ·  **Effort:** 4–8 h  ·  **Risk:** Medium–High (traffic path change)
 
+**At a glance**
+
+```mermaid
+flowchart LR
+  NET["Internet"] --> PIP["Public IP"]
+  PIP --> NSV["SonicWall NSv<br/>in Azure"]
+  NSV --> SP["Workload subnets<br/>via UDRs"]
+  NSV <-- "S2S VPN" --> OP["On-prem SonicWall"]
+  NSV -.-> CSC["Capture Security<br/>Center"]
+```
+
 | What | Path |
 |---|---|
 | Terraform (VNet, NICs, NSv VM, routes) | [`terraform/`](terraform/) |
