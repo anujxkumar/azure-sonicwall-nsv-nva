@@ -181,6 +181,15 @@ Dissociate `rt-spokes-via-nsv` from spoke subnets. Traffic immediately returns t
 2. Export the SonicOS settings after every change and keep them with the Terraform.
 3. Move spoke subnets one at a time; route table dissociation is the instant rollback.
 
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Deploy SonicWall NSv firewall in Azure from the Marketplace**: Step-by-step deployment.
+- **SonicWall NSv in Azure: no traffic passes through the firewall**: IP forwarding and user-defined routes.
+- **Map SonicWall X0/X1 interfaces to Azure subnets**: Interface and subnet design.
+- **Site-to-site VPN from SonicWall NSv in Azure to on-prem**: VPN configuration.
+
 ## References
 **SonicWall**
 - [SonicOS 7 NSv Getting Started Guide for Azure: installing NSv](https://www.sonicwall.com/support/technical-documentation/docs/sonicosx-7-0-0-0-gsg_nsv_azure/Content/nsv-gsg-installing-on-azure.htm)
